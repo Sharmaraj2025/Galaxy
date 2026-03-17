@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📝 Order Form</h1>
+  <p>Fill your details to order grocery</p>
+  <form id="searchForm" class="search-form" role="search" action="#">
+    <input id="searchInput" type="search" name="q" placeholder="Search site or items..." aria-label="Search">
+    <button type="submit">Search</button>
+  </form>
+</header>
+
+<section class="form-section">
+
+  <form>
+
+    <label>Name:</label>
+    <input type="text" placeholder="Enter your name" required>
+
+    <label>Mobile:</label>
+    <input type="tel" placeholder="Enter phone number" required>
+
+    <label>Delivery Address:</label>
+    <textarea placeholder="Enter full address" required></textarea>
+
+    <label>Your Grocery List:</label>
+    <textarea placeholder="Rice 2kg, Oil 1L..." required></textarea>
+
+    <button type="submit">✅ Submit Order</button>
+
+  </form>
+
+  <br>
+
+  <a href="payment.html" class="btn">💳 Go to Payment</a>
+
+</section>
+
+<script>
+  (function(){
+    var form = document.getElementById('searchForm');
+    var input = document.getElementById('searchInput');
+    if(!form || !input) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = input.value.trim();
+      if(!q) return;
+      // simple redirect to new.html with query param (adjust as needed)
+      window.location.href = 'new.html?q=' + encodeURIComponent(q);
+    });
+  })();
+</script>
+
+</body>
+</html>

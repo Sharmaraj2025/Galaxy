@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALAXY SUPER MARKET - Fresh Groceries & Quick Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="location-delivery">
+                    <span>📍 CHHATH POKHRA LAXMIPUR PADRI BAZAR, GORAKHPUR 273014</span>
+                </div>
+                <div class="auth-links">
+                    <a href="#" id="loginBtn">Login</a>
+                    <span>|</span>
+                    <a href="#" id="signupBtn">Sign Up</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container header-content">
+                <div class="logo">
+                    <h1>🏬 GALAXY<br><span class="subtitle">SUPER MARKET</span></h1>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for products..." />
+                    <button class="search-btn">🔍</button>
+                </div>
+
+                <div class="cart-icon">
+                    <button id="cartBtn">
+                        🛒 Cart
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Navigation -->
+        <nav class="categories-nav">
+            <div class="container">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="fruits">🍎 Fruits</button>
+                <button class="category-btn" data-category="vegetables">🥦 Vegetables</button>
+                <button class="category-btn" data-category="dairy">🥛 Dairy</button>
+                <button class="category-btn" data-category="bakery">🍞 Bakery</button>
+                <button class="category-btn" data-category="snacks">🍪 Snacks</button>
+                <button class="category-btn" data-category="beverages">☕ Beverages</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Filter Sidebar -->
+            <aside class="filters-sidebar">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <input type="range" id="priceRange" min="0" max="500" value="500">
+                    <div class="price-label">
+                        <span>₹0</span> - <span id="priceValue">₹500</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Rating</h4>
+                    <div class="rating-filter">
+                        <label><input type="checkbox" class="rating-check" value="5"> ⭐⭐⭐⭐⭐ 5 stars</label>
+                        <label><input type="checkbox" class="rating-check" value="4"> ⭐⭐⭐⭐ 4+ stars</label>
+                        <label><input type="checkbox" class="rating-check" value="3"> ⭐⭐⭐ 3+ stars</label>
+                    </div>
+                </div>
+
+                <button class="clear-filters">Clear Filters</button>
+            </aside>
+
+            <!-- Products Grid -->
+            <section class="products-section">
+                <h2>Fresh & Ready to Deliver</h2>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery:</span>
+                        <span id="delivery">₹50</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <button class="close-btn">&times;</button>
+            <div class="product-modal-content" id="productModalContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h2>Login to GALAXY SUPER MARKET</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="email" placeholder="Email address" class="auth-input">
+                <input type="password" placeholder="Password" class="auth-input">
+                <button class="submit-btn">Login</button>
+                <p class="auth-text">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h2>Sign Up to GALAXY SUPER MARKET</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" placeholder="Full name" class="auth-input">
+                <input type="email" placeholder="Email address" class="auth-input">
+                <input type="password" placeholder="Password" class="auth-input">
+                <input type="tel" placeholder="Phone number" class="auth-input">
+                <button class="submit-btn">Sign Up</button>
+                <p class="auth-text">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Galaxy Super Market</h4>
+                    <p>Your trusted partner for fresh groceries and household essentials. Quality products delivered right to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📧 <a href="mailto:chandankumarsharma622@gmail.com">chandankumarsharma622@gmail.com</a></li>
+                        <li>📍 Chhath Pokhra, Laxmipur</li>
+                        <li>Padri Bazar, Gorakhpur</li>
+                        <li>📮 273014</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GALAXY SUPER MARKET. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+                <p style="font-size: 11px; margin-top: 10px;">CHHATH POKHRA LAXMIPUR PADRI BAZAR, GORAKHPUR 273014 | Email: chandankumarsharma622@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

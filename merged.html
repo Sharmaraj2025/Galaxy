@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Super Market</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f4f4;
+}
+
+/* Header */
+
+.header{
+    background:#1f3c6d;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.header span{
+    font-size:14px;
+}
+
+.cart-info {
+    font-weight: bold;
+    color: #ff6600;
+}
+
+.cart-info span {
+    color: #ff6600;
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-container {
+    display: flex;
+    gap: 5px;
+}
+
+.search-container input {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    width: 200px;
+}
+
+.search-container button {
+    padding: 8px 15px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.search-container button:nth-child(3) {
+    background: #6c757d;
+}
+
+.view-cart-btn {
+    padding: 8px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* Cart Modal */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.remove-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.remove-btn:hover {
+    background: #c82333;
+}
+
+.cart-total {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.close-cart-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Product Modal */
+.product-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.product-details {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.product-info .price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff6600;
+    margin: 10px 0;
+}
+
+.product-info p {
+    color: #666;
+    line-height: 1.5;
+}
+
+.quantity-selector {
+    margin: 15px 0;
+}
+
+.quantity-selector label {
+    font-weight: bold;
+}
+
+.quantity-selector input {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.close-product-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Category Tabs */
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.category-tab {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.category-tab:hover {
+    background: #ff6600;
+    color: white;
+    border-color: #ff6600;
+}
+
+.category-tab.active {
+    background: #ff6600;
+    color: white;
+    border-color: #ff6600;
+}
+
+/* Hero Section */
+
+.hero{
+    background:url("https://images.unsplash.com/photo-1542838132-92c53300491e") center/cover;
+    height:350px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+    margin:10px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+.btn{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.order{
+    background:#ff6600;
+    color:white;
+}
+
+.chat{
+    background:#28a745;
+    color:white;
+}
+
+/* Products */
+
+.section-title{
+    text-align:center;
+    margin:40px 0 20px 0;
+    font-size:28px;
+}
+
+.products{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:280px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    text-align:center;
+    padding-bottom:15px;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px 10px 0 0;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+.price{
+    color:#444;
+}
+
+.add{
+    background:#28a745;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.add:hover{
+    background:#218838;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Map */
+
+.map{
+    text-align:center;
+    margin:40px;
+}
+
+.map iframe{
+    width:80%;
+    height:300px;
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    background:#ddd;
+}
+
+/* Payment Systems */
+.payment-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.payment-method {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 120px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.payment-method:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.payment-method img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.payment-method p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Chatbox */
+.chatbox {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.chatbox-header {
+    background: #28a745;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbox-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.close-chat {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.chatbox-body {
+    height: 380px;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.shop-message {
+    background: #e9ecef;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #28a745;
+    color: white;
+    margin-left: auto;
+}
+
+.chatbox-footer {
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.chatbox-footer input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+.chatbox-footer button {
+    width: 15%;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+/* Floating Chat Button */
+.floating-chat {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 1001;
+    font-size: 24px;
+}
+
+.floating-chat:hover {
+    background: #218838;
+}
+
+/* Address Modal */
+.address-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.address-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.address-content h2 {
+    margin-top: 0;
+    color: #333;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.proceed-btn {
+    width: 100%;
+    padding: 15px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.proceed-btn:hover {
+    background: #e55a00;
+}
+
+.close-address-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Payment Modal */
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.payment-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.payment-content h2 {
+    margin-top: 0;
+    color: #333;
+    text-align: center;
+}
+
+.order-summary {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.order-summary h3 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #ff6600;
+    padding-bottom: 10px;
+}
+
+.payment-options h3 {
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.payment-method-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-method-card:hover {
+    border-color: #ff6600;
+    background: #fff8f5;
+}
+
+.payment-method-card.selected {
+    border-color: #ff6600;
+    background: #fff8f5;
+}
+
+.payment-icon {
+    font-size: 30px;
+    margin-right: 15px;
+}
+
+.payment-details h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.payment-details p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.payment-radio {
+    margin-left: auto;
+    font-size: 20px;
+    color: #ddd;
+}
+
+.payment-radio.selected {
+    color: #ff6600;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+}
+
+.place-order-btn:hover:not(:disabled) {
+    background: #218838;
+}
+
+.place-order-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.close-payment-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<div class="header">
+<h2>⭐ GALAXY SUPER MARKET</h2>
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button onclick="searchProducts()">🔍</button>
+    <button onclick="clearSearch()">❌</button>
+</div>
+<span>Harsewakpur no.2 Laxmipur chhath pokhra Gorakhpur 273014 | Mob: 7461805138</span>
+<div class="cart-info">
+  <span>🛒 Cart: <span id="cart-count">0</span> items</span>
+  <button class="view-cart-btn" onclick="viewCart()">View Cart</button>
+</div>
+</div>
+
+<!-- Hero Section -->
+
+<div class="hero">
+<h2>Welcome to</h2>
+<h1>GALAXY SUPER MARKET</h1>
+<p>Harsewakpur no.2 Laxmipur chhath pokhra Gorakhpur 273014 | Mob: 7461805138</p>
+
+<div class="buttons">
+<button class="btn order">🛒 Click to Order</button>
+<button class="btn chat">💬 Chat with Shopkeeper</button>
+</div>
+
+</div>
+
+<!-- Products -->
+
+<h2 class="section-title">Our Products</h2>
+
+<div class="category-tabs">
+    <button class="category-tab active" onclick="filterCategory('all')">All</button>
+    <button class="category-tab" onclick="filterCategory('fruits-vegetables')">🍎 Fruits & Vegetables</button>
+    <button class="category-tab" onclick="filterCategory('dairy')">🥛 Dairy & Eggs</button>
+    <button class="category-tab" onclick="filterCategory('staples')">🍚 Staples</button>
+    <button class="category-tab" onclick="filterCategory('snacks')">🍪 Snacks</button>
+    <button class="category-tab" onclick="filterCategory('beverages')">☕ Beverages</button>
+    <button class="category-tab" onclick="filterCategory('personal-care')">🧴 Personal Care</button>
+    <button class="category-tab" onclick="filterCategory('home-care')">🏠 Home Care</button>
+    <button class="category-tab" onclick="filterCategory('baby-care')">👶 Baby Care</button>
+    <button class="category-tab" onclick="filterCategory('frozen')">🧊 Frozen Foods</button>
+</div>
+
+<div class="products">
+
+<div class="card" data-category="staples" onclick="addToCart('Sugar')">
+<img src="https://images.unsplash.com/photo-1582515073490-39981397c445" alt="Sugar">
+<h3>Sugar</h3>
+<p class="price">Price: ₹40/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Sugar', 'https://images.unsplash.com/photo-1582515073490-39981397c445', 40, 'Pure white sugar perfect for your daily needs')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="staples" onclick="addToCart('Cooking Oil')">
+<img src="https://images.unsplash.com/photo-1620706855735-52b6f6c7e8dc" alt="Cooking Oil">
+<h3>Cooking Oil</h3>
+<p class="price">Price: ₹150/L</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Cooking Oil', 'https://images.unsplash.com/photo-1620706855735-52b6f6c7e8dc', 150, 'Premium cooking oil for healthy cooking')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="staples" onclick="addToCart('Mustard Oil')">
+<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d" alt="Mustard">
+<h3>Mustard Oil</h3>
+<p class="price">Price: ₹80/jar</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Mustard Oil', 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d', 80, 'Traditional mustard oil for authentic flavors')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="staples" onclick="addToCart('Pulses')">
+<img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136" alt="Pulses">
+<h3>Pulses</h3>
+<p class="price">Price: ₹120/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Pulses', 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136', 120, 'High-quality pulses and lentils')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="staples" onclick="addToCart('Rice')">
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c" alt="Rice">
+<h3>Rice</h3>
+<p class="price">Price: ₹60/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Rice', 'https://images.unsplash.com/photo-1586201375761-83865001e31c', 60, 'Premium basmati rice')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="staples" onclick="addToCart('Wheat Flour')">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b" alt="Wheat Flour">
+<h3>Wheat Flour</h3>
+<p class="price">Price: ₹45/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Wheat Flour', 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b', 45, 'Fresh wheat flour for chapatis')">👁️ View Details</button>
+</div>
+
+
+
+
+
+<div class="card" data-category="fruits-vegetables" onclick="addToCart('Fresh Apples')">
+<img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6" alt="Apples">
+<h3>Fresh Apples</h3>
+<p class="price">Price: ₹120/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Fresh Apples', 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6', 120, 'Crisp and juicy red apples')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="fruits-vegetables" onclick="addToCart('Bananas')">
+<img src="https://images.unsplash.com/photo-1571771019784-3ff35f4f4277" alt="Bananas">
+<h3>Bananas</h3>
+<p class="price">Price: ₹50/dozen</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Bananas', 'https://images.unsplash.com/photo-1571771019784-3ff35f4f4277', 50, 'Sweet and ripe bananas')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="fruits-vegetables" onclick="addToCart('Tomatoes')">
+<img src="https://images.unsplash.com/photo-1546470427-e9e826f9b14c" alt="Tomatoes">
+<h3>Tomatoes</h3>
+<p class="price">Price: ₹40/kg</p>
+<button class="add" onclick="event.stopPropagation(); openProductModal('Tomatoes', 'https://images.unsplash.com/photo-1546470427-e9e826f9b14c', 40, 'Fresh red tomatoes')">👁️ View Details</button>
+</div>
+
+<div class="card" data-category="fruits-vegetables" onclick="openProductModal('Potatoes', 'https://images.unsplash.com/photo-1518977676601-b53f82aba655', 30, 'Fresh potatoes')">
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655" alt="Potatoes">
+<h3>Potatoes</h3>
+<p class="price">Price: ₹30/kg</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Potatoes')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="fruits-vegetables" onclick="openProductModal('Onions', 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb', 25, 'Red onions')">
+<img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb" alt="Onions">
+<h3>Onions</h3>
+<p class="price">Price: ₹25/kg</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Onions')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy" onclick="openProductModal('Milk', 'https://images.unsplash.com/photo-1550583724-b2692b85b150', 60, 'Fresh cow milk')">
+<img src="https://images.unsplash.com/photo-1550583724-b2692b85b150" alt="Milk">
+<h3>Milk</h3>
+<p class="price">Price: ₹60/L</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Milk')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy" onclick="openProductModal('Cheese', 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d', 150, 'Processed cheese slices')">
+<img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d" alt="Cheese">
+<h3>Cheese</h3>
+<p class="price">Price: ₹150/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Cheese')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy" onclick="openProductModal('Butter', 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d', 80, 'Fresh butter')">
+<img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d" alt="Butter">
+<h3>Butter</h3>
+<p class="price">Price: ₹80/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Butter')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy" onclick="openProductModal('Yogurt', 'https://images.unsplash.com/photo-1571212515407-de5f27c6369d', 25, 'Greek yogurt')">
+<img src="https://images.unsplash.com/photo-1571212515407-de5f27c6369d" alt="Yogurt">
+<h3>Yogurt</h3>
+<p class="price">Price: ₹25/cup</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Yogurt')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="snacks" onclick="openProductModal('Lays Chips', 'https://images.unsplash.com/photo-1566479179815-4ba53a2cb8f8', 20, 'Crispy potato chips')">
+<img src="https://images.unsplash.com/photo-1566479179815-4ba53a2cb8f8" alt="Lays Chips">
+<h3>Lays Chips</h3>
+<p class="price">Price: ₹20/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Lays Chips')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="snacks" onclick="openProductModal('Oreo Cookies', 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35', 60, 'Chocolate sandwich cookies')">
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35" alt="Oreo Cookies">
+<h3>Oreo Cookies</h3>
+<p class="price">Price: ₹60/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Oreo Cookies')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="beverages" onclick="openProductModal('Coca Cola', 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97', 45, 'Refreshing cola drink')">
+<img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97" alt="Coca Cola">
+<h3>Coca Cola</h3>
+<p class="price">Price: ₹45/bottle</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Coca Cola')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="beverages" onclick="openProductModal('Tea', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574', 120, 'Premium tea leaves')">
+<img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574" alt="Tea">
+<h3>Tea</h3>
+<p class="price">Price: ₹120/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Tea')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="beverages" onclick="openProductModal('Coffee', 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e', 180, 'Instant coffee powder')">
+<img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e" alt="Coffee">
+<h3>Coffee</h3>
+<p class="price">Price: ₹180/jar</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Coffee')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="personal-care" onclick="openProductModal('Toothpaste', 'https://images.unsplash.com/photo-1556228720-195a672e8a03', 85, 'Fluoride toothpaste')">
+<img src="https://images.unsplash.com/photo-1556228720-195a672e8a03" alt="Toothpaste">
+<h3>Toothpaste</h3>
+<p class="price">Price: ₹85/tube</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Toothpaste')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="personal-care" onclick="openProductModal('Shampoo', 'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b', 120, 'Herbal shampoo')">
+<img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b" alt="Shampoo">
+<h3>Shampoo</h3>
+<p class="price">Price: ₹120/bottle</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Shampoo')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="personal-care" onclick="openProductModal('Soap', 'https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f', 35, 'Bathing soap')">
+<img src="https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f" alt="Soap">
+<h3>Soap</h3>
+<p class="price">Price: ₹35/bar</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Soap')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="baby-care" onclick="openProductModal('Baby Diapers', 'https://images.unsplash.com/photo-1582560469781-1965b9b2d8ec', 450, 'Premium baby diapers')">
+<img src="https://images.unsplash.com/photo-1582560469781-1965b9b2d8ec" alt="Baby Diapers">
+<h3>Baby Diapers</h3>
+<p class="price">Price: ₹450/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Baby Diapers')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="baby-care" onclick="openProductModal('Baby Food', 'https://images.unsplash.com/photo-1596462502278-27bfdc403348', 120, 'Nutritious baby food')">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" alt="Baby Food">
+<h3>Baby Food</h3>
+<p class="price">Price: ₹120/jar</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Baby Food')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="frozen" onclick="openProductModal('Ice Cream', 'https://images.unsplash.com/photo-1567206563064-6f60f40a2b57', 80, 'Vanilla ice cream')">
+<img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57" alt="Ice Cream">
+<h3>Ice Cream</h3>
+<p class="price">Price: ₹80/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Ice Cream')">🛒 Add to Cart</button>
+</div>
+
+<div class="card" data-category="frozen" onclick="openProductModal('Frozen Peas', 'https://images.unsplash.com/photo-1576045057995-568f588f82fb', 60, 'Frozen green peas')">
+<img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb" alt="Frozen Peas">
+<h3>Frozen Peas</h3>
+<p class="price">Price: ₹60/pack</p>
+<button class="add" onclick="event.stopPropagation(); addToCart('Frozen Peas')">🛒 Add to Cart</button>
+</div>
+
+</div>
+
+<!-- Payment Section -->
+<section id="payment" class="payment" style="background: white; margin: 40px; padding: 30px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); text-align: center;">
+  <h2>💳 Payment Options</h2>
+  <p>Choose your preferred payment method</p>
+
+  <div class="payment-options">
+    <div class="payment-method" onclick="selectPayment('UPI')">
+      <img src="https://img.icons8.com/color/48/000000/qr-code.png" alt="UPI">
+      <p>UPI</p>
+    </div>
+    <div class="payment-method" onclick="selectPayment('Credit/Debit Card')">
+      <img src="https://img.icons8.com/color/48/000000/credit-card.png" alt="Card">
+      <p>Credit/Debit Card</p>
+    </div>
+    <div class="payment-method" onclick="selectPayment('Digital Wallet')">
+      <img src="https://img.icons8.com/color/48/000000/wallet.png" alt="Wallet">
+      <p>Digital Wallet</p>
+    </div>
+    <div class="payment-method" onclick="selectPayment('Cash on Delivery')">
+      <img src="https://img.icons8.com/color/48/000000/money.png" alt="Cash">
+      <p>Cash on Delivery</p>
+    </div>
+    <div class="payment-method" onclick="selectPayment('Net Banking')">
+      <img src="https://img.icons8.com/color/48/000000/bank.png" alt="Net Banking">
+      <p>Net Banking</p>
+    </div>
+    <div class="payment-method" onclick="selectPayment('PayPal')">
+      <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal">
+      <p>PayPal</p>
+    </div>
+  </div>
+
+  <h3>Scan QR Code for UPI Payment</h3>
+  <img src="qr.png" width="200" alt="QR Code">
+
+  <h3>UPI ID:</h3>
+  <p><b>galaxyshop@upi</b></p>
+
+  <p>After payment send screenshot on WhatsApp</p>
+
+  <a href="https://wa.me/917461805138" target="_blank" class="btn">
+    📲 Send Screenshot
+  </a>
+</section>
+
+<!-- Location -->
+
+<h2 class="section-title">Our Location</h2>
+
+<div class="map">
+
+<iframe 
+src="https://maps.google.com/maps?q=QCV7+83F,+Samyak+Marg,+Gorakhpur,+Harsewakpur+No.2,+Uttar+Pradesh+273014&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+<div class="footer">
+Harsewakpur no.2 Laxmipur chhath pokhra Gorakhpur 273014 <br>
+Call us: 7461805138
+</div>
+
+<!-- Chatbox -->
+<div class="chatbox" id="chatbox">
+  <div class="chatbox-header">
+    <h3>💬 Chat with Shopkeeper</h3>
+    <span class="close-chat" onclick="closeChat()">×</span>
+  </div>
+  <div class="chatbox-body" id="chatMessages">
+    <div class="chat-message shop-message">Hello! How can I help you today?</div>
+  </div>
+  <div class="chatbox-footer">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()">📤</button>
+  </div>
+</div>
+
+<!-- Floating Chat Button -->
+<div class="floating-chat" onclick="openChat()">💬</div>
+
+<!-- Cart Modal -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-content">
+    <span class="close-cart-modal" onclick="closeCartModal()">&times;</span>
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems">
+      <p>Your cart is empty</p>
+    </div>
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <button onclick="clearCart()" style="flex: 1; padding: 12px; background: #6c757d; color: white; border: none; border-radius: 5px;">Clear Cart</button>
+        <button onclick="checkout()" style="flex: 1; padding: 12px; background: #ff6600; color: white; border: none; border-radius: 5px;">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="product-modal" id="productModal">
+  <div class="product-content">
+    <span class="close-product-modal" onclick="closeProductModal()">&times;</span>
+    <div class="product-details">
+      <img id="productModalImage" src="" alt="Product Image" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+      <div class="product-info">
+        <h2 id="productModalTitle">Product Name</h2>
+        <p class="price" id="productModalPrice">₹0</p>
+        <p id="productModalDescription">Product description</p>
+        <div class="quantity-selector">
+          <label for="productQuantity">Quantity:</label>
+          <input type="number" id="productQuantity" value="1" min="1" max="10" style="width: 60px; padding: 5px; margin-left: 10px;">
+        </div>
+        <button onclick="addToCartFromModal()" style="margin-top: 15px; padding: 12px 20px; background: #ff6600; color: white; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Address Form Modal -->
+<div class="address-modal" id="addressModal">
+  <div class="address-content">
+    <span class="close-address-modal" onclick="closeAddressModal()">&times;</span>
+    <h2>📍 Delivery Address</h2>
+    <form id="addressForm" onsubmit="proceedToPayment(event)">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" required placeholder="Enter your full name">
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" required placeholder="Enter your phone number">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email (Optional)</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+      
+      <div class="form-group">
+        <label for="address">Complete Address *</label>
+        <textarea id="address" required rows="3" placeholder="Enter your complete delivery address"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input type="text" id="city" required placeholder="Enter your city">
+      </div>
+      
+      <div class="form-group">
+        <label for="pincode">Pincode *</label>
+        <input type="text" id="pincode" required placeholder="Enter your pincode">
+      </div>
+      
+      <div class="form-group">
+        <label for="landmark">Landmark (Optional)</label>
+        <input type="text" id="landmark" placeholder="Enter nearby landmark">
+      </div>
+      
+      <button type="submit" class="proceed-btn">Continue to Payment</button>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="payment-modal" id="paymentModal">
+  <div class="payment-content">
+    <span class="close-payment-modal" onclick="closePaymentModal()">&times;</span>
+    <h2>💳 Payment Method</h2>
+    
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div id="orderSummary"></div>
+    </div>
+    
+    <div class="payment-options">
+      <h3>Select Payment Method</h3>
+      
+      <div class="payment-method-card" onclick="selectPaymentMethod('cod')">
+        <div class="payment-icon">💵</div>
+        <div class="payment-details">
+          <h4>Cash on Delivery (COD)</h4>
+          <p>Pay when you receive your order</p>
+        </div>
+        <div class="payment-radio" id="cod-radio">○</div>
+      </div>
+      
+      <div class="payment-method-card" onclick="selectPaymentMethod('card')">
+        <div class="payment-icon">💳</div>
+        <div class="payment-details">
+          <h4>Credit/Debit Card</h4>
+          <p>Pay securely with your card</p>
+        </div>
+        <div class="payment-radio" id="card-radio">○</div>
+      </div>
+      
+      <div class="payment-method-card" onclick="selectPaymentMethod('upi')">
+        <div class="payment-icon">📱</div>
+        <div class="payment-details">
+          <h4>UPI</h4>
+          <p>Pay using UPI apps like GPay, PhonePe</p>
+        </div>
+        <div class="payment-radio" id="upi-radio">○</div>
+      </div>
+      
+      <div class="payment-method-card" onclick="selectPaymentMethod('wallet')">
+        <div class="payment-icon">👛</div>
+        <div class="payment-details">
+          <h4>Digital Wallet</h4>
+          <p>Pay using Paytm, Mobikwik, etc.</p>
+        </div>
+        <div class="payment-radio" id="wallet-radio">○</div>
+      </div>
+    </div>
+    
+    <button onclick="placeOrder()" class="place-order-btn" id="placeOrderBtn" disabled>Place Order</button>
+  </div>
+</div>
+
+<script>
+// Cart functionality
+let cart = {};
+
+function addToCart(productName) {
+    if (cart[productName]) {
+        cart[productName]++;
+    } else {
+        cart[productName] = 1;
+    }
+    updateCartCount();
+    alert(productName + ' added to cart! Total items: ' + getTotalItems());
+}
+
+function getTotalItems() {
+    return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+}
+
+function updateCartCount() {
+    const count = getTotalItems();
+    document.getElementById('cart-count').textContent = count;
+}
+
+function selectPayment(method) {
+    alert('You selected: ' + method + ' as your payment method.');
+    // Here you could highlight the selected method or proceed to payment
+}
+
+// Search functionality
+function searchProducts() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    const products = document.querySelectorAll('.card');
+    
+    if (searchTerm === '') {
+        // If search is cleared, show all products (reset any filtering)
+        products.forEach(product => product.style.display = 'block');
+        // Reset category tabs to "All"
+        document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelector('.category-tab').classList.add('active');
+        return;
+    }
+    
+    // Search through all products
+    products.forEach(product => {
+        const productName = product.querySelector('h3').textContent.toLowerCase();
+        if (productName.includes(searchTerm)) {
+            product.style.display = 'block';
+        } else {
+            product.style.display = 'none';
+        }
+    });
+    
+    // Remove active class from category tabs when searching
+    document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+}
+
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    searchProducts(); // This will reset to show all products
+}
+
+// Cart viewing
+function viewCart() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+    
+    if (Object.keys(cart).length === 0) {
+        cartItemsDiv.innerHTML = '<p>Your cart is empty</p>';
+        cartTotalDiv.innerHTML = '<div style="text-align: center;"><strong>Total: ₹0</strong></div>';
+    } else {
+        let itemsHtml = '';
+        let subtotal = 0;
+        
+        for (const [product, qty] of Object.entries(cart)) {
+            const price = getProductPrice(product);
+            const itemTotal = price * qty;
+            subtotal += itemTotal;
+            itemsHtml += `
+                <div class="cart-item">
+                    <span>${product} (x${qty}) - ₹${price} each</span>
+                    <div>
+                        <span>₹${itemTotal}</span>
+                        <button class="remove-btn" onclick="removeFromCart('${product}')">Remove</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Calculate charges
+        const handlingCharge = 3;
+        const deliveryCharge = subtotal >= 249 ? 0 : 40;
+        const total = subtotal + handlingCharge + deliveryCharge;
+        
+        itemsHtml += `
+            <div style="border-top: 1px solid #ddd; margin-top: 15px; padding-top: 10px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Subtotal:</span>
+                    <span>₹${subtotal}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Handling Charge:</span>
+                    <span>₹${handlingCharge}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Delivery Charge:</span>
+                    <span>₹${deliveryCharge} ${deliveryCharge === 0 ? '(FREE)' : ''}</span>
+                </div>
+            </div>
+        `;
+        
+        cartItemsDiv.innerHTML = itemsHtml;
+        cartTotalDiv.innerHTML = `<div style="text-align: center; font-size: 18px; font-weight: bold; color: #ff6600;">Grand Total: ₹${total}</div>`;
+    }
+    
+    document.getElementById('cartModal').style.display = 'flex';
+}
+
+function getProductPrice(productName) {
+    const prices = {
+        'Sugar': 40,
+        'Cooking Oil': 150,
+        'Mustard Oil': 80,
+        'Pulses': 120,
+        'Rice': 60,
+        'Wheat Flour': 45,
+        'Fresh Apples': 120,
+        'Bananas': 50,
+        'Tomatoes': 40,
+        'Potatoes': 30,
+        'Onions': 25,
+        'Milk': 60,
+        'Cheese': 150,
+        'Butter': 80,
+        'Yogurt': 25,
+        'Lays Chips': 20,
+        'Oreo Cookies': 60,
+        'Maggie Noodles': 12,
+        'Coca Cola': 45,
+        'Tea': 120,
+        'Coffee': 180,
+        'Toothpaste': 85,
+        'Shampoo': 120,
+        'Soap': 35,
+        'Baby Diapers': 450,
+        'Baby Food': 120,
+        'Ice Cream': 80,
+        'Frozen Peas': 60,
+        'Bread': 30,
+        'Kellogg\'s Corn Flakes': 180,
+        'Nestle Milk': 60,
+        'Baby Care': 250,
+        'Drinks': 50,
+        'Sweets': 200,
+        'Chips': 20,
+        'Bath & Body': 300,
+        'Electronics': 1000
+    };
+    return prices[productName] || 0;
+}
+
+function closeCartModal() {
+    document.getElementById('cartModal').style.display = 'none';
+}
+
+function checkout() {
+    if (Object.keys(cart).length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    
+    // Close cart modal and open address modal
+    closeCartModal();
+    document.getElementById('addressModal').style.display = 'flex';
+}
+
+function removeFromCart(productName) {
+    if (cart[productName]) {
+        if (cart[productName] > 1) {
+            cart[productName]--;
+        } else {
+            delete cart[productName];
+        }
+        updateCartCount();
+        viewCart(); // Refresh the cart view
+        alert(productName + ' removed from cart!');
+    }
+}
+
+function clearCart() {
+    cart = {};
+    updateCartCount();
+    viewCart();
+    alert('Cart cleared!');
+}
+
+// Initialize cart count on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+    
+    // Add enter key support for search
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchProducts();
+        }
+    });
+});
+
+// Chatbox functionality
+function openChat() {
+  document.getElementById('chatbox').style.display = 'block';
+}
+
+function closeChat() {
+  document.getElementById('chatbox').style.display = 'none';
+}
+
+function sendMessage() {
+  var input = document.getElementById('chatInput');
+  var message = input.value.trim();
+  if (message) {
+    var chatMessages = document.getElementById('chatMessages');
+    var userMessage = document.createElement('div');
+    userMessage.className = 'chat-message user-message';
+    userMessage.textContent = message;
+    chatMessages.appendChild(userMessage);
+    input.value = '';
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    // Simulate shop response
+    setTimeout(function() {
+      var shopMessage = document.createElement('div');
+      shopMessage.className = 'chat-message shop-message';
+      shopMessage.textContent = 'Thank you for your message. We will get back to you soon!';
+      chatMessages.appendChild(shopMessage);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 1000);
+  }
+}
+
+// Enter key to send message
+document.getElementById('chatInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    sendMessage();
+  }
+});
+
+// Product modal functionality
+function openProductModal(productName, imageSrc, price, description) {
+    document.getElementById('productModalImage').src = imageSrc;
+    document.getElementById('productModalTitle').textContent = productName;
+    document.getElementById('productModalPrice').textContent = '₹' + price;
+    document.getElementById('productModalDescription').textContent = description;
+    document.getElementById('productModal').style.display = 'flex';
+}
+
+function closeProductModal() {
+    document.getElementById('productModal').style.display = 'none';
+}
+
+function addToCartFromModal() {
+    const productName = document.getElementById('productModalTitle').textContent;
+    const quantity = parseInt(document.getElementById('productQuantity').value);
+    
+    if (cart[productName]) {
+        cart[productName] += quantity;
+    } else {
+        cart[productName] = quantity;
+    }
+    updateCartCount();
+    alert(productName + ' (x' + quantity + ') added to cart! Total items: ' + getTotalItems());
+    closeProductModal();
+}
+
+// Category filtering
+function filterCategory(category) {
+    const products = document.querySelectorAll('.card');
+    const tabs = document.querySelectorAll('.category-tab');
+    
+    // Update active tab
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    if (category === 'all') {
+        products.forEach(product => product.style.display = 'block');
+    } else {
+        products.forEach(product => {
+            if (product.getAttribute('data-category') === category) {
+                product.style.display = 'block';
+            } else {
+                product.style.display = 'none';
+            }
+        });
+    }
+}
+
+<!-- Address Modal Functions -->
+function closeAddressModal() {
+    document.getElementById('addressModal').style.display = 'none';
+}
+
+function proceedToPayment(event) {
+    event.preventDefault();
+    
+    // Get form data
+    const addressData = {
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        pincode: document.getElementById('pincode').value,
+        landmark: document.getElementById('landmark').value
+    };
+    
+    // Store address data globally
+    window.deliveryAddress = addressData;
+    
+    // Close address modal and open payment modal
+    closeAddressModal();
+    showPaymentModal();
+}
+
+// Payment Modal Functions
+function closePaymentModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+    // Reset payment selection
+    selectedPaymentMethod = null;
+    document.querySelectorAll('.payment-method-card').forEach(card => card.classList.remove('selected'));
+    document.querySelectorAll('.payment-radio').forEach(radio => radio.classList.remove('selected'));
+    document.getElementById('placeOrderBtn').disabled = true;
+}
+
+let selectedPaymentMethod = null;
+
+function showPaymentModal() {
+    // Calculate order summary
+    let subtotal = 0;
+    for (const [product, qty] of Object.entries(cart)) {
+        const price = getProductPrice(product);
+        subtotal += price * qty;
+    }
+    
+    const handlingCharge = 3;
+    const deliveryCharge = subtotal >= 249 ? 0 : 40;
+    const total = subtotal + handlingCharge + deliveryCharge;
+    
+    const orderSummaryHtml = `
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Subtotal (${Object.keys(cart).length} items):</span>
+            <span>₹${subtotal}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Handling Charge:</span>
+            <span>₹${handlingCharge}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Delivery Charge:</span>
+            <span>₹${deliveryCharge} ${deliveryCharge === 0 ? '(FREE)' : ''}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; color: #ff6600; border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px;">
+            <span>Grand Total:</span>
+            <span>₹${total}</span>
+        </div>
+    `;
+    
+    document.getElementById('orderSummary').innerHTML = orderSummaryHtml;
+    document.getElementById('paymentModal').style.display = 'flex';
+}
+
+function selectPaymentMethod(method) {
+    selectedPaymentMethod = method;
+    
+    // Update UI
+    document.querySelectorAll('.payment-method-card').forEach(card => card.classList.remove('selected'));
+    document.querySelectorAll('.payment-radio').forEach(radio => {
+        radio.textContent = '○';
+        radio.classList.remove('selected');
+    });
+    
+    // Select the clicked method
+    event.currentTarget.classList.add('selected');
+    document.getElementById(method + '-radio').textContent = '●';
+    document.getElementById(method + '-radio').classList.add('selected');
+    
+    // Enable place order button
+    document.getElementById('placeOrderBtn').disabled = false;
+}
+
+function placeOrder() {
+    if (!selectedPaymentMethod) {
+        alert('Please select a payment method!');
+        return;
+    }
+    
+    // Calculate final totals
+    let subtotal = 0;
+    for (const [product, qty] of Object.entries(cart)) {
+        const price = getProductPrice(product);
+        subtotal += price * qty;
+    }
+    
+    const handlingCharge = 3;
+    const deliveryCharge = subtotal >= 249 ? 0 : 40;
+    const total = subtotal + handlingCharge + deliveryCharge;
+    
+    // Get payment method name
+    const paymentNames = {
+        'cod': 'Cash on Delivery',
+        'card': 'Credit/Debit Card',
+        'upi': 'UPI',
+        'wallet': 'Digital Wallet'
+    };
+    
+    const paymentMethodName = paymentNames[selectedPaymentMethod];
+    
+    // Show order confirmation
+    const orderDetails = `
+🎉 Order Placed Successfully!
+
+📦 Order Summary:
+${Object.entries(cart).map(([product, qty]) => `• ${product} (x${qty}) - ₹${getProductPrice(product) * qty}`).join('\n')}
+
+💰 Billing Details:
+• Subtotal: ₹${subtotal}
+• Handling Charge: ₹${handlingCharge}
+• Delivery: ₹${deliveryCharge} ${deliveryCharge === 0 ? '(FREE)' : ''}
+• Grand Total: ₹${total}
+
+📍 Delivery Address:
+• ${window.deliveryAddress.fullName}
+• ${window.deliveryAddress.address}
+• ${window.deliveryAddress.city} - ${window.deliveryAddress.pincode}
+• Phone: ${window.deliveryAddress.phone}
+${window.deliveryAddress.landmark ? `• Landmark: ${window.deliveryAddress.landmark}` : ''}
+
+💳 Payment Method: ${paymentMethodName}
+
+${selectedPaymentMethod === 'cod' ? '💵 Please keep ₹' + total + ' ready for cash payment upon delivery.' : '💳 Payment will be processed securely.'}
+
+🚚 Your order will be delivered within 24-48 hours.
+📞 For any queries, contact: 7461805138
+
+Thank you for shopping with Galaxy Super Market! ⭐
+    `;
+    
+    alert(orderDetails);
+    
+    // Clear cart and close modals
+    cart = {};
+    updateCartCount();
+    closePaymentModal();
+    
+    // Reset address form
+    document.getElementById('addressForm').reset();
+}
+
+<!-- Policies Section -->
+<footer style="background: #1f3c6d; color: white; padding: 30px; margin-top: 50px; text-align: center;">
+    <h3 style="margin-bottom: 20px; color: #ff6600;">🛒 Galaxy Super Market Policies</h3>
+    
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; max-width: 1000px; margin: 0 auto;">
+        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+            <h4 style="color: #ff6600; margin-bottom: 10px;">💰 Handling Charges</h4>
+            <p style="margin: 0; font-size: 16px;">₹3 handling charge applies to all orders</p>
+        </div>
+        
+        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+            <h4 style="color: #ff6600; margin-bottom: 10px;">🚚 Free Delivery</h4>
+            <p style="margin: 0; font-size: 16px;">Free delivery on orders above ₹249</p>
+        </div>
+        
+        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+            <h4 style="color: #ff6600; margin-bottom: 10px;">↩️ Return Policy</h4>
+            <p style="margin: 0; font-size: 16px;">Returns accepted only for damaged or worst quality products</p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+        <p style="margin: 0; font-size: 14px;">© 2024 Galaxy Super Market. All rights reserved. | Contact: 7461805138</p>
+    </div>
+</footer>
+
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\user\Desktop\python\merged.html
